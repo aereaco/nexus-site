@@ -20,12 +20,123 @@
     </div>
 
   </div>
-  <div class="navbar-center flex-1 flex justify-start">
+  <div class="navbar-center flex-1 flex justify-start" data-show="shellConfig?.showMegamenu !== false">
+    <div class="megamenu max-md:megamenu-vertical megamenu-wide  w-full flex justify-center" id="my-megamenu-4"
+      popover>
+      <span class="megamenu-active"></span>
+      <button popovertarget="d1">One</button>
+      <div id="d1" popover>
+        <div class="flex max-sm:flex-col items-start">
+          <ul class="menu w-full md:menu-horizontal">
+            <li>
+              <a>Enterprise</a>
+              <ul>
+                <li><a>CRM software</a></li>
+                <li><a>Marketing management</a></li>
+                <li><a>Security</a></li>
+                <li><a>Consulting</a></li>
+              </ul>
+            </li>
+            <li>
+              <a>Company</a>
+              <ul>
+                <li><a>About us</a></li>
+                <li><a>Contact us</a></li>
+                <li><a>Privacy policy</a></li>
+                <li><a>Press kit</a></li>
+              </ul>
+            </li>
+          </ul>
+          <img src="https://img.daisyui.com/images/stock/photo-1559181567-c3190ca9959b.webp"
+            class="md:max-w-sm max-md:hidden" alt="Tailwind CSS megamenu">
+        </div>
+      </div>
+      <button popovertarget="d2">Two</button>
+      <div id="d2" popover>
+        <div class="flex max-sm:flex-col items-start">
+          <ul class="menu w-full md:menu-horizontal">
+            <li>
+              <a>Enterprise</a>
+              <ul>
+                <li><a>CRM software</a></li>
+                <li><a>Marketing management</a></li>
+                <li><a>Security</a></li>
+                <li><a>Consulting</a></li>
+                <li><a>Privacy policy</a></li>
+                <li><a>Press kit</a></li>
+              </ul>
+            </li>
+            <li>
+              <a>Products</a>
+              <ul>
+                <li><a>UI Kit</a></li>
+                <li><a>WordPress themes</a></li>
+                <li><a>WordPress plugins</a></li>
+                <li><a>Color picker app</a></li>
+                <li><a>About us</a></li>
+                <li><a>Contact us</a></li>
+              </ul>
+            </li>
+          </ul>
+          <img src="https://img.daisyui.com/images/stock/photo-1572635148818-ef6fd45eb394.webp"
+            class="md:max-w-sm max-md:hidden" alt="Tailwind CSS megamenu component">
+        </div>
+      </div>
+      <button popovertarget="d3">Three</button>
+      <div id="d3" popover>
+        <div class="flex max-sm:flex-col items-start">
+          <ul class="menu w-full md:menu-horizontal">
+            <li>
+              <a>Solutions</a>
+              <ul>
+                <li><a>Design</a></li>
+                <li><a>Development</a></li>
+                <li><a>Hosting</a></li>
+                <li><a>Domain register</a></li>
+              </ul>
+            </li>
+            <li>
+              <a>Products</a>
+              <ul>
+                <li><a>UI Kit</a></li>
+                <li>
+                  <a>Open source</a>
+                  <ul>
+                    <li><a>Auth management system</a></li>
+                    <li><a>VScode theme</a></li>
+                    <li><a>Color picker app</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li>
+              <a>Company</a>
+              <ul>
+                <li><a>About us</a></li>
+                <li><a>Contact us</a></li>
+                <li><a>Privacy policy</a></li>
+                <li><a>Press kit</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </div>
   <div class="flex-1 justify-end flex gap-2">
 
+    <!-- Terminal HUD Button -->
+    <button type="button" data-show="shellConfig?.showTerminal !== false"
+      class="btn btn-ghost btn-circle hover:scale-105 transition-all"
+      aria-label="Toggle Terminal HUD (Ctrl+` or Click)" title="Terminal HUD (Ctrl+`)"
+      data-class="{ 'text-primary bg-primary/10 ring-1 ring-primary/30': terminalOpen }"
+      data-on-click="if (typeof toggleTerminalHud === 'function') toggleTerminalHud()">
+      <iconify-icon icon="material-symbols-light:terminal" class="text-2xl"></iconify-icon>
+    </button>
+
     <!-- Search Button -->
-    <button type="button" class="btn btn-ghost btn-circle hover:scale-102" aria-label="Open search (Ctrl+K)"
+    <button type="button" data-show="shellConfig?.showSearch !== false"
+      class="btn btn-ghost btn-circle hover:scale-102" aria-label="Open search (Ctrl+K)"
       title="Search (Ctrl+K)"
       data-on-click="favModalOpen = false; favDeleteModalOpen = false; searchQuery = ''; searchDebouncedQuery = ''; searchTokens = []; searchResults = []; flatResults = []; searchActiveIndex = 0; searchOpen = true;">
       <iconify-icon icon="material-symbols-light:search" class="text-2xl"></iconify-icon>
@@ -38,8 +149,55 @@
       <iconify-icon data-bind-icon="$themeIcon" class="text-2xl transition-all duration-300"></iconify-icon>
     </button>
 
+    <!-- Mail Button -->
+    <button type="button" data-show="shellConfig?.showMail !== false"
+      class="btn btn-ghost btn-circle" aria-label="Messages" title="Messages"
+      data-on-click_stop="headerDropdownTab = 'mail'; headerDropdownOpen = (headerDropdownOpen && headerDropdownTab === 'mail') ? false : true">
+      <div class="indicator">
+        <iconify-icon icon="material-symbols-light:mail-outline" class="text-2xl"></iconify-icon>
+        <span data-show="unreadMailCount > 0"
+          class="badge badge-xs badge-info indicator-item"
+          data-bind="unreadMailCount"></span>
+      </div>
+    </button>
+
+    <!-- Cart Button -->
+    <button type="button" data-show="shellConfig?.showCart !== false"
+      class="btn btn-ghost btn-circle" aria-label="Shopping Cart" title="Shopping Cart"
+      data-on-click_stop="headerDropdownTab = 'cart'; headerDropdownOpen = (headerDropdownOpen && headerDropdownTab === 'cart') ? false : true">
+      <div class="indicator">
+        <iconify-icon icon="material-symbols-light:shopping-cart-outline" class="text-2xl"></iconify-icon>
+        <span data-show="cartItemCount > 0"
+          class="badge badge-xs badge-warning indicator-item"
+          data-bind="cartItemCount"></span>
+      </div>
+    </button>
+
+    <!-- Notification Bell Button -->
+    <button type="button" data-show="shellConfig?.showNotifications !== false"
+      class="btn btn-ghost btn-circle" aria-label="Notifications" title="Notifications"
+      data-on-click_stop="headerDropdownTab = 'notifications'; headerDropdownOpen = (headerDropdownOpen && headerDropdownTab === 'notifications') ? false : true">
+      <div class="indicator">
+        <iconify-icon icon="material-symbols-light:notifications-outline" class="text-2xl"></iconify-icon>
+        <span data-show="unreadNotificationCount > 0"
+          class="badge badge-xs badge-primary indicator-item"
+          data-bind="unreadNotificationCount"></span>
+      </div>
+    </button>
+
+    <!-- User Avatar Button -->
+    <button type="button" data-show="shellConfig?.showProfile !== false"
+      class="btn btn-ghost btn-circle avatar placeholder" aria-label="User Profile"
+      title="User Profile"
+      data-on-click_stop="headerDropdownTab = 'profile'; headerDropdownOpen = (headerDropdownOpen && headerDropdownTab === 'profile') ? false : true">
+      <div
+        class="w-8 rounded-full bg-base-200 text-base-content ring-1 ring-base-content/20 flex items-center justify-center">
+        <iconify-icon icon="material-symbols-light:person" class="text-xl"></iconify-icon>
+      </div>
+    </button>
+
     <!-- Language Switcher -->
-    <div>
+    <div data-show="shellConfig?.showLanguage !== false">
       <button popovertarget="language-change" style="anchor-name:--language-change"
         class="btn btn-sm btn-ghost gap-1 px-1.5 text-[.5625rem] font-bold" aria-label="Language"
         title="Change Language">
